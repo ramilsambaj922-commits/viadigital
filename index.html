@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ViaDigital.kz — Жастар-студенттер бизнес-альянсы</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:#FFF8E7;color:#1A1A1A}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:50;background:#FFF8E7;border-bottom:1px solid #F0E6C8}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px;position:relative}
+.logo{font-family:'Montserrat',sans-serif;font-weight:900;font-size:24px;color:#1E3A8A;line-height:1;white-space:nowrap}
+.logo small{display:block;font-size:11px;letter-spacing:4px;color:#3B82F6}
+.menu{display:flex;gap:20px;font-size:14px;font-weight:600}
+.menu a:hover{color:#2563EB}
+.right{display:flex;align-items:center;gap:10px}
+.lang{font-size:13px;font-weight:700;background:#fff;padding:7px 12px;border-radius:999px;border:1px solid #E5D9A8;cursor:pointer}
+.lang span{opacity:.5}
+.lang span.on{opacity:1;color:#1E3A8A}
+.btn-cab{background:#1F2937;color:#fff;padding:10px 18px;border-radius:8px;font-weight:700;font-size:14px;border:0;cursor:pointer;white-space:nowrap}
+.burger{display:none;background:#fff;border:1px solid #E5D9A8;border-radius:8px;width:40px;height:40px;font-size:20px;cursor:pointer}
+@media(max-width:1000px){
+  .burger{display:block}
+  .menu{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:#FFF8E7;border-bottom:1px solid #F0E6C8;padding:8px 20px}
+  .menu.open{display:flex}
+  .menu a{padding:12px 0;border-bottom:1px solid #F0E6C8}
+}
+@media(max-width:560px){.btn-cab{padding:9px 12px;font-size:13px}.logo{font-size:20px}}
+
+/* HERO */
+.hero{background:linear-gradient(180deg,#FFF8E7,#EDE9FE);text-align:center;padding:48px 20px 60px;border-radius:0 0 40px 40px}
+.hero h1{font-family:'Montserrat',sans-serif;font-size:54px;font-weight:900;color:#1E3A8A}
+.hero h1 span{color:#60A5FA;font-weight:800}
+@media(max-width:600px){.hero h1{font-size:38px}}
+.partners{display:flex;justify-content:center;gap:36px;margin:18px 0;flex-wrap:wrap;align-items:center}
+.p-box{font-weight:900;font-size:18px;color:#1E3A8A;background:#fff;padding:10px 18px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.hero p{max-width:620px;margin:0 auto;color:#6B7280;line-height:1.7;font-size:15px}
+.hero p b{color:#4B5563}
+.hero-btns{display:flex;justify-content:center;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn-orange{background:#F97316;color:#fff;padding:14px 26px;border-radius:999px;font-weight:800;border:0;cursor:pointer}
+.btn-white{background:#fff;color:#1A1A1A;padding:14px 26px;border-radius:999px;font-weight:800;border:1px solid #E5E7EB;cursor:pointer}
+.kpi{display:flex;justify-content:center;gap:32px;margin-top:28px;flex-wrap:wrap}
+.kpi b{font-size:26px;display:block}
+.kpi span{color:#6B7280;font-size:13px}
+
+/* LAYOUT */
+.main-grid{display:grid;grid-template-columns:260px 1fr;gap:24px;padding:28px 0}
+@media(max-width:900px){.main-grid{grid-template-columns:1fr}.sidebar{position:static!important}}
+.sidebar{background:#fff;border-radius:16px;padding:18px;height:fit-content;position:sticky;top:84px}
+.sidebar h3{font-size:15px;margin-bottom:6px}
+.search-row{display:flex;gap:8px;margin-bottom:16px}
+.search-row input{flex:1;min-width:0;padding:11px;border:1px solid #E5E7EB;border-radius:999px;outline:none}
+.search-row input:focus{border-color:#F97316}
+.search-row button{background:#F97316;color:#fff;border:0;width:44px;border-radius:999px;cursor:pointer}
+.cat{padding:10px 8px;border-radius:8px;cursor:pointer;font-size:14px;color:#374151}
+.cat:hover,.cat.active{background:#FFF7ED;color:#EA580C;font-weight:700}
+
+/* JOURNAL */
+.banner{height:220px;border-radius:16px;background:linear-gradient(90deg,#B45309,#EA580C);display:flex;align-items:center;justify-content:flex-end;padding:20px;color:#fff;overflow:hidden;position:relative}
+.banner h2{font-family:'Montserrat',sans-serif;font-size:42px;line-height:1.1;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+@media(max-width:600px){.banner h2{font-size:28px}}
+.journal-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+@media(max-width:600px){.journal-grid{grid-template-columns:1fr}}
+.j-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.j-img{height:200px;display:flex;align-items:center;justify-content:center;font-size:64px;background:#DCFCE7}
+.j-img.orange{background:#FDE68A}
+.j-body{padding:16px}
+.j-body h3{font-size:17px;line-height:1.4}
+.j-body p{color:#6B7280;font-size:13px;margin-top:8px;line-height:1.5}
+.empty{display:none;text-align:center;color:#6B7280;padding:28px;background:#fff;border-radius:16px;margin-top:18px}
+
+/* PROJECTS */
+section{padding:10px 0 28px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px;gap:12px}
+.sec-head h2{font-family:'Montserrat',sans-serif;font-size:26px}
+.sec-head a{color:#EA580C;font-weight:800;white-space:nowrap}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.card-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:48px;background:#FEF3C7}
+.card-body{padding:16px}
+.tag{display:inline-block;background:#FFF7ED;color:#EA580C;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.card-body h3{font-size:16px;margin:10px 0 6px}
+.card-body p{color:#6B7280;font-size:13px}
+.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid #F3F4F6}
+.price{font-weight:900}
+.btn-small{background:#1F2937;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;border:0;cursor:pointer}
+
+/* REVIEWS */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.reviews{grid-template-columns:1fr}}
+.rev{background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.rev b{font-size:16px}
+.rev p{color:#4B5563;font-size:13px;line-height:1.6;margin-top:8px}
+.stars{color:#F59E0B;margin-top:8px}
+
+/* FOOTER */
+footer{background:#1F2937;color:#D1D5DB;padding:28px 0;margin-top:20px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot b{color:#fff}
+
+/* MODAL + TOAST */
+dialog{margin:auto;border:0;border-radius:16px;padding:24px;max-width:420px;width:calc(100% - 40px)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog h3{margin-bottom:8px}
+dialog p{color:#4B5563;font-size:14px;line-height:1.6;margin-bottom:16px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1F2937;color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:100;max-width:90%;text-align:center}
+#toast.show{opacity:1}
+
+/* AUTH / CABINET */
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1;padding:10px;border:1px solid #E5E7EB;background:#fff;border-radius:999px;font-weight:700;cursor:pointer}
+.tabs button.on{background:#F97316;color:#fff;border-color:#F97316}
+.field{display:block;width:100%;padding:11px 14px;border:1px solid #E5E7EB;border-radius:10px;margin-bottom:10px;font-size:14px;outline:none}
+.field:focus{border-color:#F97316}
+.err{color:#DC2626;font-size:13px;min-height:18px;margin-bottom:8px}
+.btn-main{background:#F97316;color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;border:0;cursor:pointer;width:100%}
+.btn-ghost{background:#fff;border:1px solid #E5E7EB;padding:8px 14px;border-radius:999px;font-size:13px;cursor:pointer}
+.my-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #F3F4F6;font-size:14px}
+.my-item button{background:none;border:0;color:#DC2626;cursor:pointer;font-size:13px}
+.cab-box{max-height:80vh;overflow:auto}
+dialog.wide{max-width:480px}
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <a href="#top" class="logo">VIA<small>DIGITAL</small></a>
+  <nav class="menu" id="menu">
+    <a href="#top">Басты бет</a>
+    <a href="#journal">Via Digital журналы</a>
+    <a href="#catalog">Каталог</a>
+    <a href="#projects">Жобалар</a>
+    <a href="#about">Платформа туралы</a>
+    <a href="#reviews">Пікірлер</a>
+  </nav>
+  <div class="right">
+    <div class="lang" onclick="toast('Орыс тіліндегі нұсқа әзірленуде')"><span class="on">қазақша</span> | <span>русский</span></div>
+    <button class="btn-cab" id="cabBtn" onclick="openCabinet()">Жеке кабинет</button>
+    <button class="burger" aria-label="Мәзір" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  </div>
+</div></header>
+
+<div class="hero" id="about">
+  <span id="top"></span>
+  <h1>Via<span>Digital</span></h1>
+  <div class="partners"><div class="p-box">EXPO BEST</div><div class="p-box">АГЭУ</div></div>
+  <p><b>Жастар-студенттер бизнес-альянсы жаңа мүмкіндіктер ашады.</b><br>Біз өз бизнесіңізді құруға және дамытуға, сондай-ақ жеке брендіңізді халықаралық медиакеңістікке шығаруға көмектесеміз.</p>
+  <p style="margin-top:16px">Альянс Алматы гуманитарлық-экономикалық университеті (АГЭУ) мен Expobest халықаралық тауар өндірушілер мен қызмет көрсетушілер қауымдастығының бірлескен бастамасымен құрылған.</p>
+  <div class="hero-btns"><button class="btn-orange" onclick="openCabinet('add')">+ Жоба қосу</button><button class="btn-white" onclick="document.getElementById('journal').scrollIntoView()">Журналды оқу</button></div>
+  <div class="kpi"><div><b id="kProj">–</b><span>студенттік жоба</span></div><div><b id="kUsers">–</b><span>қатысушы</span></div><div><b id="kArt">–</b><span>мақала</span></div></div>
+</div>
+</div>
+
+<main class="wrap">
+<div class="main-grid" id="journal">
+  <aside class="sidebar" id="catalog">
+    <div class="search-row"><input id="searchInput" placeholder="Іздеу..." aria-label="Іздеу" oninput="filterAll()"><button aria-label="Іздеу" onclick="filterAll()">🔍</button></div>
+    <h3>Санаттар</h3>
+    <div class="cat active" onclick="setCat(this,'all')">Барлығы</div>
+    <div class="cat" onclick="setCat(this,'auto')">Автомобиль өнеркәсібі</div>
+    <div class="cat" onclick="setCat(this,'digital')">Digital саласының өзекті жаңалықтары</div>
+    <div class="cat" onclick="setCat(this,'business')">Бизнес</div>
+    <div class="cat" onclick="setCat(this,'gadget')">Гаджеттер мен шоулар</div>
+    <div class="cat" onclick="setCat(this,'gastro')">Гастрономия / Аспаздық</div>
+    <div class="cat" onclick="setCat(this,'design')">Дизайн</div>
+    <div class="cat" onclick="setCat(this,'health')">Денсаулық сақтау</div>
+  </aside>
+
+  <div>
+    <div class="banner"><h2>ViaDigital</h2></div>
+    <div class="journal-grid" id="journalGrid"></div>
+    <div class="empty" id="emptyMsg">Ештеңе табылмады. Басқа санатты немесе сөзді таңдап көріңіз.</div>
+  </div>
+</div>
+
+<section id="projects">
+  <div class="sec-head"><div><h2>Үздік студенттік жобалар</h2><p style="color:#6B7280;font-size:14px">Жастардың нақты жобалары</p></div><a href="#journal" onclick="resetFilters()">Барлығын көру →</a></div>
+  <div class="grid3" id="projectGrid"></div>
+</section>
+
+<section id="reviews">
+  <div class="sec-head"><div><h2>Пікірлер</h2><p style="color:#6B7280;font-size:14px">Студенттер мен кәсіпкерлер не дейді?</p></div></div>
+  <div class="reviews" id="reviewsGrid"></div>
+</section>
+</main>
+
+<footer><div class="wrap foot">
+  <div><b style="font-size:18px">ViaDigital.kz</b><p style="margin-top:8px;line-height:1.6">Жастар-студенттер бизнес-альянсы<br>АГЭУ × Expobest<br>Алматы, Қазақстан</p></div>
+  <div><b>Навигация</b><p style="margin-top:8px;line-height:1.8"><a href="#top">Басты бет</a><br><a href="#journal">Журнал</a><br><a href="#catalog">Каталог</a><br><a href="#projects">Жобалар</a></p></div>
+  <div><b>Платформа туралы</b><p style="margin-top:8px;line-height:1.8"><a href="#about">Біз туралы</a><br>Біздің экожүйе<br>Ынтымақтастыққа шақыру<br>Байланыс</p></div>
+</div></footer>
+
+<dialog id="modal"><h3 id="mTitle"></h3><p id="mText"></p><button class="btn-small" onclick="document.getElementById('modal').close()">Жабу</button></dialog>
+<dialog id="authDlg"><div class="tabs"><button id="tLogin" class="on" onclick="authTab('login')">Кіру</button><button id="tReg" onclick="authTab('reg')">Тіркелу</button></div>
+  <form onsubmit="return submitAuth(event)">
+    <input class="field" id="aName" placeholder="Аты-жөніңіз" style="display:none" autocomplete="name">
+    <input class="field" id="aEmail" type="email" placeholder="Email" required autocomplete="email">
+    <input class="field" id="aPass" type="password" placeholder="Құпиясөз (кемінде 6 таңба)" required minlength="6" autocomplete="current-password">
+    <div class="err" id="aErr"></div>
+    <button class="btn-main" id="aSubmit" type="submit">Кіру</button>
+  </form>
+    <button class="btn-ghost" style="margin-top:12px" onclick="document.getElementById('authDlg').close()">Жабу</button>
+</dialog>
+
+<dialog id="cabDlg" class="wide"><div class="cab-box">
+  <h3 id="cName"></h3><p id="cEmail" style="margin-bottom:12px;color:#6B7280"></p>
+  <h4 style="margin-bottom:8px">Жоба қосу</h4>
+  <input class="field" id="pTitle" placeholder="Жоба атауы" maxlength="60">
+  <select class="field" id="pCat"><option value="digital">IT және Digital</option><option value="design">Дизайн / Хендмейд</option><option value="business">Бизнес</option><option value="gastro">Гастрономия</option><option value="gadget">Гаджеттер</option><option value="auto">Автомобиль</option><option value="health">Денсаулық</option></select>
+  <input class="field" id="pPrice" type="number" min="0" step="1" placeholder="Бағасы, ₸ (міндетті емес)">
+  <input class="field" id="pInfo" placeholder="Қысқаша сипаттама (мысалы: АГЭУ • 2-курс)" maxlength="80">
+  <div class="err" id="pErr"></div>
+  <button class="btn-main" onclick="addProject()">Қосу</button>
+  <h4 style="margin:18px 0 6px">Менің жобаларым</h4>
+  <div id="myList"></div>
+  <h4 style="margin:18px 0 6px">Пікір қалдыру</h4>
+  <select class="field" id="rRating"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select>
+  <input class="field" id="rText" placeholder="Платформа туралы пікіріңіз" maxlength="500">
+  <div class="err" id="rErr"></div>
+  <button class="btn-main" onclick="addReview()">Жіберу</button>
+  <div style="display:flex;gap:8px;margin-top:16px"><button class="btn-ghost" onclick="logout()">Шығу</button><button class="btn-ghost" onclick="document.getElementById('cabDlg').close()">Жабу</button></div>
+</div></dialog>
+<div id="toast"></div>
+
+<script>
+let curCat='all',user=null,projects=[];
+const CATN={digital:'IT және Digital',design:'Хендмейд / Дизайн',business:'Бизнес',gastro:'Гастрономия',gadget:'Гаджеттер',auto:'Автомобиль',health:'Денсаулық'};
+async function api(url,method,body){
+  const r=await fetch(url,{method:method||'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,credentials:'same-origin'});
+  let d={};try{d=await r.json()}catch(e){}
+  if(!r.ok)throw new Error(d.error||'Қате орын алды');return d;
+}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function setCat(elm,cat){curCat=cat;document.querySelectorAll('.cat').forEach(c=>c.classList.remove('active'));elm.classList.add('active');filterAll()}
+function filterAll(){
+  const q=document.getElementById('searchInput').value.trim().toLowerCase();let shown=0;
+  document.querySelectorAll('#journalGrid .j-card, #projectGrid .card').forEach(card=>{
+    const ok=(curCat==='all'||card.dataset.cat===curCat)&&(!q||card.textContent.toLowerCase().includes(q));
+    card.style.display=ok?'block':'none';if(ok)shown++;
+  });
+  document.getElementById('emptyMsg').style.display=shown?'none':'block';
+}
+function resetFilters(){curCat='all';document.getElementById('searchInput').value='';document.querySelectorAll('.cat').forEach((c,i)=>c.classList.toggle('active',i===0));filterAll()}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2500)}
+function openModal(btn){
+  const c=btn.closest('.card');
+  document.getElementById('mTitle').textContent=c.querySelector('h3').textContent;
+  document.getElementById('mText').textContent=c.querySelector('.card-body p').textContent+' • Бағасы: '+c.querySelector('.price').textContent+(c.dataset.author?' • Автор: '+c.dataset.author:'');
+  document.getElementById('modal').showModal();
+}
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+
+/* ---- деректерді серверден жүктеу ---- */
+async function loadArticles(){
+  const g=document.getElementById('journalGrid');g.innerHTML='';
+  (await api('/api/articles')).forEach(a=>{
+    const c=el('div','j-card');c.dataset.cat=a.cat;
+    const img=el('div','j-img'+(a.orange?' orange':''),a.emoji);
+    const b=el('div','j-body');b.append(el('h3',null,a.title),el('p',null,a.text));
+    c.append(img,b);g.append(c);
+  });
+}
+async function loadProjects(){
+  projects=await api('/api/projects');
+  const g=document.getElementById('projectGrid');g.innerHTML='';
+  projects.forEach(p=>{
+    const c=el('div','card');c.dataset.cat=p.cat;if(p.author)c.dataset.author=p.author;
+    const body=el('div','card-body');
+    const foot=el('div','card-foot');
+    const btn=el('button','btn-small','Толығырақ');btn.onclick=()=>openModal(btn);
+    foot.append(el('span','price',p.price!=null?p.price.toLocaleString('ru-RU')+' ₸':'Бағасы көрсетілмеген'),btn);
+    body.append(el('span','tag',p.mine?'Менің жобам':(CATN[p.cat]||'Жоба')),el('h3',null,p.title),el('p',null,p.info),foot);
+    c.append(el('div','card-img',p.emoji||'⭐'),body);g.append(c);
+  });
+  filterAll();
+}
+async function loadReviews(){
+  const g=document.getElementById('reviewsGrid');g.innerHTML='';
+  const list=await api('/api/reviews');
+  if(!list.length){g.append(el('div','rev','Әзірге пікір жоқ. Алғашқы пікірді сіз қалдырыңыз — жеке кабинет арқылы.'));return}
+  list.forEach(r=>{
+    const c=el('div','rev');
+    c.append(el('b',null,r.name),el('div','stars','★'.repeat(r.rating)+'☆'.repeat(5-r.rating)),el('p',null,r.text));g.append(c);
+  });
+}
+async function loadStats(){
+  try{const s=await api('/api/stats');document.getElementById('kProj').textContent=s.projects;document.getElementById('kUsers').textContent=s.users;document.getElementById('kArt').textContent=s.articles}catch(e){}
+}
+
+/* ---- аутентификация ---- */
+let authMode='login';
+function authTab(m){
+  authMode=m;
+  document.getElementById('tLogin').classList.toggle('on',m==='login');
+  document.getElementById('tReg').classList.toggle('on',m==='reg');
+  document.getElementById('aName').style.display=m==='reg'?'block':'none';
+  document.getElementById('aName').required=m==='reg';
+  document.getElementById('aPass').autocomplete=m==='reg'?'new-password':'current-password';
+  document.getElementById('aSubmit').textContent=m==='reg'?'Тіркелу':'Кіру';
+  document.getElementById('aErr').textContent='';
+}
+function updateCabBtn(){document.getElementById('cabBtn').textContent=user?('👤 '+user.name.split(' ')[0]):'Жеке кабинет'}
+function openCabinet(){
+  if(!user){authTab('login');document.getElementById('authDlg').showModal();return}
+  renderCab();document.getElementById('cabDlg').showModal();
+}
+async function submitAuth(e){
+  e.preventDefault();const err=document.getElementById('aErr');err.textContent='';
+  const btn=document.getElementById('aSubmit');btn.disabled=true;
+  try{
+    const body={email:document.getElementById('aEmail').value,password:document.getElementById('aPass').value};
+    if(authMode==='reg')body.name=document.getElementById('aName').value;
+    const d=await api(authMode==='reg'?'/api/register':'/api/login','POST',body);
+    user=d.user;document.getElementById('authDlg').close();e.target.reset();
+    updateCabBtn();await Promise.all([loadProjects(),loadStats()]);toast('Қош келдіңіз, '+user.name+'!');
+  }catch(ex){err.textContent=ex.message}
+  btn.disabled=false;return false;
+}
+async function logout(){
+  try{await api('/api/logout','POST',{})}catch(e){}
+  user=null;document.getElementById('cabDlg').close();updateCabBtn();await loadProjects();toast('Жүйеден шықтыңыз');
+}
+
+/* ---- кабинет ---- */
+function renderCab(){
+  document.getElementById('cName').textContent='Сәлем, '+user.name+'!';
+  document.getElementById('cEmail').textContent=user.email;
+  const list=document.getElementById('myList');list.innerHTML='';
+  const mine=projects.filter(p=>p.mine);
+  if(!mine.length){const e=el('div',null,'Әзірге жоба жоқ.');e.style.cssText='color:#6B7280;font-size:14px';list.append(e)}
+  mine.forEach(p=>{
+    const row=el('div','my-item');const b=el('button',null,'Жою');b.onclick=()=>deleteProject(p.id);
+    row.append(el('span',null,p.title),b);list.append(row);
+  });
+}
+async function addProject(){
+  const err=document.getElementById('pErr');err.textContent='';
+  try{
+    await api('/api/projects','POST',{title:document.getElementById('pTitle').value,cat:document.getElementById('pCat').value,price:document.getElementById('pPrice').value,info:document.getElementById('pInfo').value});
+    ['pTitle','pPrice','pInfo'].forEach(id=>document.getElementById(id).value='');
+    await Promise.all([loadProjects(),loadStats()]);renderCab();toast('Жоба қосылды!');
+  }catch(ex){err.textContent=ex.message}
+}
+async function deleteProject(id){
+  try{await api('/api/projects/'+id,'DELETE');await Promise.all([loadProjects(),loadStats()]);renderCab()}catch(ex){toast(ex.message)}
+}
+async function addReview(){
+  const err=document.getElementById('rErr');err.textContent='';
+  try{
+    await api('/api/reviews','POST',{rating:document.getElementById('rRating').value,text:document.getElementById('rText').value});
+    document.getElementById('rText').value='';await loadReviews();toast('Пікіріңіз үшін рахмет!');
+  }catch(ex){err.textContent=ex.message}
+}
+
+(async()=>{
+  try{user=(await api('/api/me')).user}catch(e){}
+  updateCabBtn();
+  await Promise.all([loadArticles(),loadProjects(),loadReviews(),loadStats()]).catch(()=>toast('Серверге қосылу мүмкін болмады'));
+})();
+</script>
+</body>
+</html>
