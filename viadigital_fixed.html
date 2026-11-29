@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ViaDigital.kz — Жастар-студенттер бизнес-альянсы</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:#FFF8E7;color:#1A1A1A}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:50;background:#FFF8E7;border-bottom:1px solid #F0E6C8}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px;position:relative}
+.logo{font-family:'Montserrat',sans-serif;font-weight:900;font-size:24px;color:#1E3A8A;line-height:1;white-space:nowrap}
+.logo small{display:block;font-size:11px;letter-spacing:4px;color:#3B82F6}
+.menu{display:flex;gap:20px;font-size:14px;font-weight:600}
+.menu a:hover{color:#2563EB}
+.right{display:flex;align-items:center;gap:10px}
+.lang{font-size:13px;font-weight:700;background:#fff;padding:7px 12px;border-radius:999px;border:1px solid #E5D9A8;cursor:pointer}
+.lang span{opacity:.5}
+.lang span.on{opacity:1;color:#1E3A8A}
+.btn-cab{background:#1F2937;color:#fff;padding:10px 18px;border-radius:8px;font-weight:700;font-size:14px;border:0;cursor:pointer;white-space:nowrap}
+.burger{display:none;background:#fff;border:1px solid #E5D9A8;border-radius:8px;width:40px;height:40px;font-size:20px;cursor:pointer}
+@media(max-width:1000px){
+  .burger{display:block}
+  .menu{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:#FFF8E7;border-bottom:1px solid #F0E6C8;padding:8px 20px}
+  .menu.open{display:flex}
+  .menu a{padding:12px 0;border-bottom:1px solid #F0E6C8}
+}
+@media(max-width:560px){.btn-cab{padding:9px 12px;font-size:13px}.logo{font-size:20px}}
+
+/* HERO */
+.hero{background:linear-gradient(180deg,#FFF8E7,#EDE9FE);text-align:center;padding:48px 20px 60px;border-radius:0 0 40px 40px}
+.hero h1{font-family:'Montserrat',sans-serif;font-size:54px;font-weight:900;color:#1E3A8A}
+.hero h1 span{color:#60A5FA;font-weight:800}
+@media(max-width:600px){.hero h1{font-size:38px}}
+.partners{display:flex;justify-content:center;gap:36px;margin:18px 0;flex-wrap:wrap;align-items:center}
+.p-box{font-weight:900;font-size:18px;color:#1E3A8A;background:#fff;padding:10px 18px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.hero p{max-width:620px;margin:0 auto;color:#6B7280;line-height:1.7;font-size:15px}
+.hero p b{color:#4B5563}
+.hero-btns{display:flex;justify-content:center;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn-orange{background:#F97316;color:#fff;padding:14px 26px;border-radius:999px;font-weight:800;border:0;cursor:pointer}
+.btn-white{background:#fff;color:#1A1A1A;padding:14px 26px;border-radius:999px;font-weight:800;border:1px solid #E5E7EB;cursor:pointer}
+.kpi{display:flex;justify-content:center;gap:32px;margin-top:28px;flex-wrap:wrap}
+.kpi b{font-size:26px;display:block}
+.kpi span{color:#6B7280;font-size:13px}
+
+/* LAYOUT */
+.main-grid{display:grid;grid-template-columns:260px 1fr;gap:24px;padding:28px 0}
+@media(max-width:900px){.main-grid{grid-template-columns:1fr}.sidebar{position:static!important}}
+.sidebar{background:#fff;border-radius:16px;padding:18px;height:fit-content;position:sticky;top:84px}
+.sidebar h3{font-size:15px;margin-bottom:6px}
+.search-row{display:flex;gap:8px;margin-bottom:16px}
+.search-row input{flex:1;min-width:0;padding:11px;border:1px solid #E5E7EB;border-radius:999px;outline:none}
+.search-row input:focus{border-color:#F97316}
+.search-row button{background:#F97316;color:#fff;border:0;width:44px;border-radius:999px;cursor:pointer}
+.cat{padding:10px 8px;border-radius:8px;cursor:pointer;font-size:14px;color:#374151}
+.cat:hover,.cat.active{background:#FFF7ED;color:#EA580C;font-weight:700}
+
+/* JOURNAL */
+.banner{height:220px;border-radius:16px;background:linear-gradient(90deg,#B45309,#EA580C);display:flex;align-items:center;justify-content:flex-end;padding:20px;color:#fff;overflow:hidden;position:relative}
+.banner h2{font-family:'Montserrat',sans-serif;font-size:42px;line-height:1.1;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+@media(max-width:600px){.banner h2{font-size:28px}}
+.journal-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+@media(max-width:600px){.journal-grid{grid-template-columns:1fr}}
+.j-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.j-img{height:200px;display:flex;align-items:center;justify-content:center;font-size:64px;background:#DCFCE7}
+.j-img.orange{background:#FDE68A}
+.j-body{padding:16px}
+.j-body h3{font-size:17px;line-height:1.4}
+.j-body p{color:#6B7280;font-size:13px;margin-top:8px;line-height:1.5}
+.empty{display:none;text-align:center;color:#6B7280;padding:28px;background:#fff;border-radius:16px;margin-top:18px}
+
+/* PROJECTS */
+section{padding:10px 0 28px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px;gap:12px}
+.sec-head h2{font-family:'Montserrat',sans-serif;font-size:26px}
+.sec-head a{color:#EA580C;font-weight:800;white-space:nowrap}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.card-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:48px;background:#FEF3C7}
+.card-body{padding:16px}
+.tag{display:inline-block;background:#FFF7ED;color:#EA580C;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.card-body h3{font-size:16px;margin:10px 0 6px}
+.card-body p{color:#6B7280;font-size:13px}
+.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid #F3F4F6}
+.price{font-weight:900}
+.btn-small{background:#1F2937;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;border:0;cursor:pointer}
+
+/* REVIEWS */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.reviews{grid-template-columns:1fr}}
+.rev{background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.rev b{font-size:16px}
+.rev p{color:#4B5563;font-size:13px;line-height:1.6;margin-top:8px}
+.stars{color:#F59E0B;margin-top:8px}
+
+/* FOOTER */
+footer{background:#1F2937;color:#D1D5DB;padding:28px 0;margin-top:20px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot b{color:#fff}
+
+/* MODAL + TOAST */
+dialog{margin:auto;border:0;border-radius:16px;padding:24px;max-width:420px;width:calc(100% - 40px)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog h3{margin-bottom:8px}
+dialog p{color:#4B5563;font-size:14px;line-height:1.6;margin-bottom:16px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1F2937;color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:100;max-width:90%;text-align:center}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <a href="#top" class="logo">VIA<small>DIGITAL</small></a>
+  <nav class="menu" id="menu">
+    <a href="#top">Басты бет</a>
+    <a href="#journal">Via Digital журналы</a>
+    <a href="#catalog">Каталог</a>
+    <a href="#projects">Жобалар</a>
+    <a href="#about">Платформа туралы</a>
+    <a href="#reviews">Пікірлер</a>
+  </nav>
+  <div class="right">
+    <div class="lang" onclick="toast('Орыс тіліндегі нұсқа әзірленуде')"><span class="on">қазақша</span> | <span>русский</span></div>
+    <button class="btn-cab" onclick="toast('Жеке кабинет әзірленуде')">Жеке кабинет</button>
+    <button class="burger" aria-label="Мәзір" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  </div>
+</div></header>
+
+<div class="hero" id="about">
+  <span id="top"></span>
+  <h1>Via<span>Digital</span></h1>
+  <div class="partners"><div class="p-box">EXPO BEST</div><div class="p-box">АГЭУ</div></div>
+  <p><b>Жастар-студенттер бизнес-альянсы жаңа мүмкіндіктер ашады.</b><br>Біз өз бизнесіңізді құруға және дамытуға, сондай-ақ жеке брендіңізді халықаралық медиакеңістікке шығаруға көмектесеміз.</p>
+  <p style="margin-top:16px">Альянс Алматы гуманитарлық-экономикалық университеті (АГЭУ) мен Expobest халықаралық тауар өндірушілер мен қызмет көрсетушілер қауымдастығының бірлескен бастамасымен құрылған.</p>
+  <div class="hero-btns"><button class="btn-orange" onclick="toast('Жоба қосу формасы әзірленуде')">+ Жоба қосу</button><button class="btn-white" onclick="document.getElementById('journal').scrollIntoView()">Журналды оқу</button></div>
+  <div class="kpi"><div><b>120+</b><span>студенттік жоба</span></div><div><b>45+</b><span>бизнес-серіктес</span></div><div><b>800+</b><span>медиа-мақала</span></div></div>
+</div>
+
+<main class="wrap">
+<div class="main-grid" id="journal">
+  <aside class="sidebar" id="catalog">
+    <div class="search-row"><input id="searchInput" placeholder="Іздеу..." aria-label="Іздеу" oninput="filterAll()"><button aria-label="Іздеу" onclick="filterAll()">🔍</button></div>
+    <h3>Санаттар</h3>
+    <div class="cat active" onclick="setCat(this,'all')">Барлығы</div>
+    <div class="cat" onclick="setCat(this,'auto')">Автомобиль өнеркәсібі</div>
+    <div class="cat" onclick="setCat(this,'digital')">Digital саласының өзекті жаңалықтары</div>
+    <div class="cat" onclick="setCat(this,'business')">Бизнес</div>
+    <div class="cat" onclick="setCat(this,'gadget')">Гаджеттер мен шоулар</div>
+    <div class="cat" onclick="setCat(this,'gastro')">Гастрономия / Аспаздық</div>
+    <div class="cat" onclick="setCat(this,'design')">Дизайн</div>
+    <div class="cat" onclick="setCat(this,'health')">Денсаулық сақтау</div>
+  </aside>
+
+  <div>
+    <div class="banner"><h2>ViaDigital</h2></div>
+    <div class="journal-grid" id="journalGrid">
+      <div class="j-card" data-cat="business" data-name="Altyn Baq"><div class="j-img">🌲🌲🌲</div><div class="j-body"><h3>Altyn Baq: кеңістікті өзгертетін жасыл әсемдік</h3><p>Altyn Baq — Алматыдағы өсімдіктер питомнигі. Жасыл туялар, ландшафттық дизайн және экология.</p></div></div>
+      <div class="j-card" data-cat="digital" data-name="IT стартап"><div class="j-img orange">🚀</div><div class="j-body"><h3>IT-стартапты нөлден қалай бастау керек?</h3><p>Идеядан MVP-ге дейін: команда, бюджет және алғашқы клиентті табу жолдары.</p></div></div>
+      <div class="j-card" data-cat="business" data-name="Табыс"><div class="j-img">💰</div><div class="j-body"><h3>18 жаста алғашқы табыс табу жолдары</h3><p>Студенттерге арналған 5 нақты идея және қадамдық жоспар.</p></div></div>
+      <div class="j-card" data-cat="gastro" data-name="Гастрономия"><div class="j-img orange">🍽️</div><div class="j-body"><h3>Гастрономия: студенттік кафе қалай ашуға болады?</h3><p>Шағын бюджетпен бастау, меню және алғашқы клиенттер.</p></div></div>
+      <div class="j-card" data-cat="design" data-name="Дизайн"><div class="j-img">🎨</div><div class="j-body"><h3>Жас дизайнерге арналған портфолио жасау</h3><p>Алғашқы жобаларды қалай рәсімдеу және тапсырыс табу керек.</p></div></div>
+      <div class="j-card" data-cat="auto" data-name="Автомобиль"><div class="j-img orange">🚗</div><div class="j-body"><h3>Электромобильдер: Қазақстан нарығындағы үрдістер</h3><p>Жастар үшін көлік саласындағы жаңа бизнес-мүмкіндіктер.</p></div></div>
+      <div class="j-card" data-cat="gadget" data-name="Гаджет"><div class="j-img">📱</div><div class="j-body"><h3>Студентке қажетті 5 гаджет</h3><p>Оқу мен жұмысқа көмектесетін қолжетімді құрылғылар шолуы.</p></div></div>
+      <div class="j-card" data-cat="health" data-name="Денсаулық"><div class="j-img orange">🩺</div><div class="j-body"><h3>Сессия кезінде денсаулықты қалай сақтауға болады?</h3><p>Ұйқы, тамақтану және күйзелістен қорғану бойынша қарапайым кеңестер.</p></div></div>
+    </div>
+    <div class="empty" id="emptyMsg">Ештеңе табылмады. Басқа санатты немесе сөзді таңдап көріңіз.</div>
+  </div>
+</div>
+
+<section id="projects">
+  <div class="sec-head"><div><h2>Үздік студенттік жобалар</h2><p style="color:#6B7280;font-size:14px">Жастардың нақты жобалары</p></div><a href="#journal" onclick="resetFilters()">Барлығын көру →</a></div>
+  <div class="grid3" id="projectGrid">
+    <div class="card" data-cat="digital" data-name="StudyMate"><div class="card-img">💻</div><div class="card-body"><span class="tag">IT және Digital</span><h3>StudyMate — оқу платформасы</h3><p>АГЭУ • 3-курс</p><div class="card-foot"><span class="price">25 000 ₸</span><button class="btn-small" onclick="openModal(this)">Толығырақ</button></div></div></div>
+    <div class="card" data-cat="design" data-name="LUMA"><div class="card-img">🎨</div><div class="card-body"><span class="tag">Хендмейд</span><h3>LUMA — қолдан жасалған сыйлықтар</h3><p>Колледж • 2-курс</p><div class="card-foot"><span class="price">8 500 ₸</span><button class="btn-small" onclick="openModal(this)">Толығырақ</button></div></div></div>
+    <div class="card" data-cat="business" data-name="EcoBox"><div class="card-img">🌱</div><div class="card-body"><span class="tag">Демо-бизнес</span><h3>EcoBox — экологиялық қаптама</h3><p>АГЭУ • 2-курс • Демо</p><div class="card-foot"><span class="price">12 000 ₸</span><button class="btn-small" onclick="openModal(this)">Толығырақ</button></div></div></div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="sec-head"><div><h2>Пікірлер</h2><p style="color:#6B7280;font-size:14px">Студенттер мен кәсіпкерлер не дейді?</p></div></div>
+  <div class="reviews">
+    <div class="rev"><b>Томирис, студент</b><div class="stars">★★★☆☆</div><p>Платформаға компанияны жүктедім, модерация ұзақ жүрді. Бірақ қолдау қызметі көмектесті.</p></div>
+    <div class="rev"><b>Евгения, маркетолог</b><div class="stars">★★★★★</div><p>Студенттік жобаларды бір жерден көруге өте ыңғайлы. Бизнес-серіктес іздеуге көп уақыт үнемдедім.</p></div>
+    <div class="rev"><b>Артём, жеке кәсіпкер</b><div class="stars">★★★★★</div><p>Журналда өз брендім туралы мақала шығарып, жаңа клиенттер таптым.</p></div>
+    <div class="rev"><b>Алина, графикалық дизайнер</b><div class="stars">★★★★★</div><p>Сайттың дизайны таза әрі түсінікті. Жобаларды санат бойынша табу өте оңай.</p></div>
+    <div class="rev"><b>Максим, студент</b><div class="stars">★★★★☆</div><p>Классный дизайн мен ыңғайлы іздеу бар. Жобалар саны көбейсе, тіпті жақсы болар еді.</p></div>
+    <div class="rev"><b>Дмитрий, маман</b><div class="stars">★★★★★</div><p>Альянс жас мамандарды нақты бизнеспен байланыстыруға жақсы мүмкіндік береді.</p></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap foot">
+  <div><b style="font-size:18px">ViaDigital.kz</b><p style="margin-top:8px;line-height:1.6">Жастар-студенттер бизнес-альянсы<br>АГЭУ × Expobest<br>Алматы, Қазақстан</p></div>
+  <div><b>Навигация</b><p style="margin-top:8px;line-height:1.8"><a href="#top">Басты бет</a><br><a href="#journal">Журнал</a><br><a href="#catalog">Каталог</a><br><a href="#projects">Жобалар</a></p></div>
+  <div><b>Платформа туралы</b><p style="margin-top:8px;line-height:1.8"><a href="#about">Біз туралы</a><br>Біздің экожүйе<br>Ынтымақтастыққа шақыру<br>Байланыс</p></div>
+</div></footer>
+
+<dialog id="modal"><h3 id="mTitle"></h3><p id="mText"></p><button class="btn-small" onclick="document.getElementById('modal').close()">Жабу</button></dialog>
+<div id="toast"></div>
+
+<script>
+let curCat='all';
+function setCat(el,cat){curCat=cat;document.querySelectorAll('.cat').forEach(c=>c.classList.remove('active'));el.classList.add('active');filterAll()}
+function filterAll(){
+  const q=document.getElementById('searchInput').value.trim().toLowerCase();
+  let shown=0;
+  document.querySelectorAll('#journalGrid .j-card, #projectGrid .card').forEach(card=>{
+    const okCat=curCat==='all'||card.dataset.cat===curCat;
+    const okText=!q||card.dataset.name.toLowerCase().includes(q)||card.textContent.toLowerCase().includes(q);
+    const ok=okCat&&okText;
+    card.style.display=ok?'block':'none';
+    if(ok)shown++;
+  });
+  document.getElementById('emptyMsg').style.display=shown?'none':'block';
+}
+function resetFilters(){
+  curCat='all';document.getElementById('searchInput').value='';
+  document.querySelectorAll('.cat').forEach((c,i)=>c.classList.toggle('active',i===0));
+  filterAll();
+}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
+function openModal(btn){
+  const c=btn.closest('.card');
+  document.getElementById('mTitle').textContent=c.querySelector('h3').textContent;
+  document.getElementById('mText').textContent=c.querySelector('.card-body p').textContent+' • Бағасы: '+c.querySelector('.price').textContent+'. Толық ақпарат беті әзірленуде.';
+  document.getElementById('modal').showModal();
+}
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+</script>
+</body>
+</html>
