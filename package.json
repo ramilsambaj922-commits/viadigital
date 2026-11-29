@@ -1,0 +1,9 @@
+{
+  "name": "viadigital",
+  "version": "1.0.0",
+  "description": "ViaDigital.kz — жастар-студенттер бизнес-альянсы платформасы",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22.13.0" },
+  "license": "UNLICENSED"
+}
